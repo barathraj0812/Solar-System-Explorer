@@ -8,7 +8,7 @@ export class Moon {
     // The pivot tilts the orbit plane; a 157° inclination makes Triton run backwards.
     this.pivot = new Group();
     this.pivot.rotation.x = MathUtils.degToRad(data.inclination ?? 0);
-    this.orbit = new Orbit({ radius: data.orbitRadius, segments: 96, color: 0x9db4e8, opacity: 0.28 });
+    this.orbit = new Orbit({ radius: data.orbitRadius, segments: 96, color: 0x9db4e8, opacity: 0.4 });
     this.orbit.line.visible = false;
     this.mesh = new Mesh(
       new SphereGeometry(data.radius, 24, 16),
@@ -22,7 +22,7 @@ export class Moon {
 
   place() {
     this.orbit.pointAt(this.angle, this.mesh.position);
-    this.mesh.rotation.y = -this.angle; // tidally locked: the same face always points at the planet
+    this.mesh.rotation.y = this.angle; // tidally locked: the same face always points at the planet
   }
 
   update(delta) {

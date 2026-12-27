@@ -1,4 +1,6 @@
-import { Group, Mesh, SphereGeometry, MeshStandardMaterial, MeshBasicMaterial, BackSide, AdditiveBlending, MathUtils } from 'three';
+import { TextureLoader, SRGBColorSpace, Group, Mesh, SphereGeometry, MeshStandardMaterial, MeshBasicMaterial, BackSide, AdditiveBlending, MathUtils } from 'three';
+import earthMapLarge from '../assets/earth_4k.jpg';
+import earthMapSmall from '../assets/earth_2k.jpg';
 import { createCanvasTexture, mulberry32, drawWrapped } from '../utils/procedural.js';
 
 function drawBlob(ctx, width, cx, cy, radius, rand, fill) {
@@ -58,6 +60,25 @@ export class Earth {
 
     this.tilt.add(this.body, this.clouds, atmosphere);
     this.group.add(this.tilt);
+    /** Resolves when the real Earth imagery is on the globe (or the fallback is kept). Never rejects. */
+    this.ready = this.loadRealTexture();
+  }
+
+  /** NASA Blue Marble. Phones get the 2048 px version to save memory. */
+  async loadRealTexture() {
+    const url = window.matchMedia('(pointer: coarse)').matches ? earthMapSmall : earthMapLarge;
+    try {
+      const texture = await new TextureLoader().loadAsync(url);
+      texture.colorSpace = SRGBColorSpace;
+      texture.anisotropy = 4;
+      const previous = this.body.material.map;
+      this.body.material.map = texture;
+      this.body.material.needsUpdate = true;
+      previous?.dispose();
+      this.clouds.visible = false; // the procedural clouds belong to the fallback only
+    } catch (error) {
+      console.warn('Earth imagery failed to load, keeping the procedural fallback.', error);
+    }
   }
 
   update(delta) {
