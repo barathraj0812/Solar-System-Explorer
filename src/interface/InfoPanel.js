@@ -20,13 +20,14 @@ export class InfoPanel {
         <div class="panel__scale-head"><span>Size vs Earth</span><span data-ratio></span></div>
         <div class="panel__track"><i data-bar></i></div>
       </div>
+      <div class="panel__live" data-live hidden><span>From Sun now</span><span data-live-value></span></div>
       <dl class="panel__stats" data-stats></dl>
       <div class="panel__related" data-related hidden>
         <p class="panel__label" data-related-label></p>
         <div class="chips" data-chips></div>
       </div>
       <nav class="panel__nav"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button></nav>`;
-    this.parts = Object.fromEntries(['index', 'name', 'kind', 'summary', 'ratio', 'bar', 'stats', 'related', 'related-label', 'chips']
+    this.parts = Object.fromEntries(['index', 'name', 'kind', 'summary', 'ratio', 'bar', 'stats', 'related', 'related-label', 'chips', 'live', 'live-value']
       .map((key) => [key, root.querySelector(`[data-${key}]`)]));
     root.querySelector('.panel__close').addEventListener('click', onClose);
     root.querySelector('[data-prev]').addEventListener('click', () => onStep(-1));
@@ -76,6 +77,14 @@ export class InfoPanel {
     root.classList.remove('is-open');
     void root.offsetWidth; // restart the entrance animation
     root.classList.add('is-open');
+  }
+
+  /** Live readout that follows the simulation. Pass null to hide it. */
+  setLive(text) {
+    if (text === this.lastLive) return;
+    this.lastLive = text;
+    this.parts.live.hidden = text === null;
+    if (text !== null) this.parts['live-value'].textContent = text;
   }
 
   hide() {
