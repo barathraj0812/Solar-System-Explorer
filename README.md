@@ -9,3 +9,8 @@ Three.js, vanilla JS (ES modules) and Vite.
 
 Source layout: `src/core` (renderer, camera, scene), `src/solar-system` (Sun, Earth, Orbit),
 `src/systems` (animation loop, starfield), `src/interface` (loading and error screen), `src/utils`.
+
+## Credits
+
+Earth surface texture: NASA Blue Marble (public domain), taken from the example images shipped in the `three-globe` npm package.
+All other textures are generated procedurally at runtime.
