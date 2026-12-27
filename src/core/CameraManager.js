@@ -9,7 +9,9 @@ const DEFAULT_MIN_DISTANCE = 8;
 export class CameraManager {
   constructor(domElement) {
     this.camera = new PerspectiveCamera(BASE_FOV, 1, 0.1, 2000);
-    this.camera.position.copy(HOME_POSITION);
+    this.homePosition = HOME_POSITION.clone();
+    this.hasSized = false;
+    this.camera.position.copy(this.homePosition);
     this.controls = new OrbitControls(this.camera, domElement);
     Object.assign(this.controls, {
       enableDamping: true, dampingFactor: 0.06, enablePan: false,
@@ -38,6 +40,11 @@ export class CameraManager {
     this.width = width;
     this.height = height;
     const aspect = width / height;
+    if (!this.hasSized) {
+      this.hasSized = true;
+      // Portrait screens start further back so the outer orbits fit.
+      if (aspect < 1) { this.homePosition.multiplyScalar(1.45); this.camera.position.copy(this.homePosition); }
+    }
     this.camera.aspect = aspect;
     this.camera.fov = aspect >= 1 ? BASE_FOV
       : Math.min(80, MathUtils.radToDeg(2 * Math.atan(Math.tan(MathUtils.degToRad(BASE_FOV / 2)) / aspect)));
@@ -110,7 +117,7 @@ export class CameraManager {
     } else if (this.returnTime > 0) {
       this.returnTime -= delta;
       controls.target.lerp(ORIGIN, k);
-      camera.position.lerp(HOME_POSITION, k);
+      camera.position.lerp(this.homePosition, k);
     }
     controls.update();
   }

@@ -12,7 +12,7 @@ export class SceneManager {
     this.container = container;
     this.scene = new Scene();
     this.scene.background = new Color(0x02040c);
-    this.scene.add(new AmbientLight(0x1b2447, 0.7));
+    this.scene.add(new AmbientLight(0x24305c, 1.1));
 
     this.renderer = new Renderer(container);
     this.cameraManager = new CameraManager(this.renderer.domElement);
