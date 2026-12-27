@@ -47,7 +47,7 @@ export class SelectionSystem {
       item.object.getWorldPosition(this.world);
       projectToScreen(this.world, this.camera, rect.width, rect.height, this.point);
       if (!this.point.visible) continue;
-      const reach = Math.max(projectedRadius(this.world, item.radius, this.camera, rect.width, rect.height, this.point) + 6, minimum);
+      const reach = Math.max(projectedRadius(this.world, item.radius * item.object.scale.x, this.camera, rect.width, rect.height, this.point) + 6, minimum);
       const distance = Math.hypot(this.point.x - x, this.point.y - y);
       if (distance <= reach && distance < bestDistance) { best = item; bestDistance = distance; }
     }
