@@ -28,5 +28,10 @@ export class Starfield {
 
     this.points = new Points(geometry, material);
     this.points.frustumCulled = false;
+    this.total = count;
+  }
+
+  setFraction(fraction) {
+    this.points.geometry.setDrawRange(0, Math.round(this.total * fraction));
   }
 }

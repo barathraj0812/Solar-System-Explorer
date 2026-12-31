@@ -44,6 +44,7 @@ export class SelectionSystem {
     let bestDistance = Infinity;
 
     for (const item of this.getCandidates()) {
+      if (item.hidden) continue;
       item.object.getWorldPosition(this.world);
       projectToScreen(this.world, this.camera, rect.width, rect.height, this.point);
       if (!this.point.visible) continue;
