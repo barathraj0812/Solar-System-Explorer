@@ -27,6 +27,7 @@ export class InfoPanel {
         <div class="chips" data-chips></div>
       </div>
       <nav class="panel__nav"><button type="button" data-prev>Previous</button><button type="button" data-next>Next</button></nav>`;
+    this.scaleRow = root.querySelector('.panel__scale');
     this.parts = Object.fromEntries(['index', 'name', 'kind', 'summary', 'ratio', 'bar', 'stats', 'related', 'related-label', 'chips', 'live', 'live-value']
       .map((key) => [key, root.querySelector(`[data-${key}]`)]));
     root.querySelector('.panel__close').addEventListener('click', onClose);
@@ -43,7 +44,8 @@ export class InfoPanel {
     parts.name.textContent = info.name;
     parts.kind.textContent = info.kind;
     parts.summary.textContent = info.summary;
-    const ratio = info.diameterKm / EARTH_DIAMETER_KM;
+    this.scaleRow.hidden = !info.diameterKm; // spacecraft have no meaningful size bar
+    const ratio = (info.diameterKm ?? 0) / EARTH_DIAMETER_KM;
     parts.ratio.textContent = `${formatRatio(ratio)}×`;
     parts.bar.style.setProperty('--w', `${Math.min(100, Math.max(3, (ratio / JUPITER_RATIO) * 100))}%`);
     parts.stats.replaceChildren(...info.stats.map(([label, value], i) => {

@@ -25,7 +25,7 @@ export class SceneOverlay {
       return tag;
     };
     this.entries = [
-      ...selectables.map((item) => ({ item, tag: makeTag(item.info.name), priority: item.parent ? 0.5 : (PRIORITY[item.info.key] ?? 5) })),
+      ...selectables.map((item) => ({ item, tag: makeTag(item.info.name), priority: item.parent ? 0.5 : (PRIORITY[item.info.key] ?? ({ dwarf: 7.5, comet: 8.5, probe: 9.2 }[item.group] ?? 5)) })),
       ...extras.map((extra) => ({ extra, tag: makeTag(extra.name), priority: extra.priority ?? 9 })),
     ];
     for (const entry of this.entries) {
@@ -67,7 +67,7 @@ export class SceneOverlay {
       } else {
         item.object.getWorldPosition(world);
         // The selected body has the reticle; moons only label while their planet is in focus.
-        candidate = candidate && item !== this.selected && !(item.parent && item.parent !== this.focus);
+        candidate = candidate && !item.hidden && item !== this.selected && !(item.parent && item.parent !== this.focus);
       }
       projectToScreen(world, camera, width, height, point);
       entry.candidate = candidate && point.visible;

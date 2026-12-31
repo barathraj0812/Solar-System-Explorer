@@ -1,0 +1,22 @@
+// Each stop flies to a body (`key`), to a region (`anchor` plus a viewing `radius`), or back to the overview.
+export const TOUR_STOPS = [
+  { id: 'overview', title: 'The solar system', text: 'Eight planets orbit the Sun in nearly the same plane. Distances and sizes here are compressed so that everything fits on one screen.' },
+  { id: 'sun', key: 'sun', title: 'The Sun', text: 'The Sun holds 99.86% of the solar system’s mass. Its gravity keeps every other body in orbit.' },
+  { id: 'mercury', key: 'mercury', title: 'Mercury', text: 'The smallest planet and the closest to the Sun. A year here lasts just 88 Earth days.' },
+  { id: 'venus', key: 'venus', title: 'Venus', text: 'Thick carbon dioxide clouds trap the heat, making Venus the hottest planet at around 465 °C.' },
+  { id: 'earth', key: 'earth', title: 'Earth', text: 'The only world known to have life. Its Moon is slowly drifting away, by about 3.8 cm every year.' },
+  { id: 'mars', key: 'mars', title: 'Mars', text: 'A cold desert with the tallest volcano in the solar system, Olympus Mons. Rovers are exploring it today.' },
+  { id: 'belt', anchor: 'belt', radius: 9, title: 'The asteroid belt', text: 'Between Mars and Jupiter lies the asteroid belt. The rocks are very far apart, so spacecraft cross it without close encounters.' },
+  { id: 'ceres', key: 'ceres', title: 'Ceres', text: 'The largest object in the belt, and a dwarf planet. Bright patches inside one of its craters are salt deposits.' },
+  { id: 'jupiter', key: 'jupiter', title: 'Jupiter', text: 'More massive than all the other planets combined. Galileo first saw its four large moons in 1610.' },
+  { id: 'saturn', key: 'saturn', title: 'Saturn', text: 'Its rings are mostly water ice, and very thin: often only about ten metres from top to bottom.' },
+  { id: 'uranus', key: 'uranus', title: 'Uranus', text: 'Uranus rolls around the Sun on its side, so each pole gets about 42 years of sunlight followed by 42 years of darkness.' },
+  { id: 'neptune', key: 'neptune', title: 'Neptune', text: 'The farthest planet. Its winds are the fastest in the solar system, topping 2,000 km/h.' },
+  { id: 'pluto', key: 'pluto', title: 'Pluto', text: 'Pluto’s tilted orbit crosses Neptune’s, yet the two never meet because they are locked in a repeating rhythm.' },
+  { id: 'newhorizons', key: 'newhorizons', title: 'New Horizons', text: 'This probe flew past Pluto in 2015, the first close look at the dwarf planet. It is still travelling outward through the Kuiper belt.' },
+  { id: 'kuiper', anchor: 'kuiper', radius: 20, title: 'The Kuiper belt', text: 'Beyond Neptune lies a vast ring of frozen leftovers from the birth of the solar system, including Pluto and other dwarf planets.' },
+  { id: 'voyager1', key: 'voyager1', title: 'Voyager 1', text: 'Launched in 1977, Voyager 1 is more than 170 AU from the Sun. A radio signal takes almost a day to reach it, and it has been in interstellar space since 2012.' },
+  { id: 'halley', key: 'halley', title: 'Halley’s Comet', text: 'Comets are icy bodies on stretched orbits. Halley returns about every 75 years, and it travels backwards compared with the planets.' },
+  { id: 'encke', key: 'encke', title: 'Comet Encke', text: 'Near the Sun a comet’s ice boils off into a glowing coma and tails. The tails always point away from the Sun, whichever way the comet moves.' },
+  { id: 'end', title: 'Over to you', text: 'That is the tour. Click any body to explore it, or press ? to see every control.' },
+];

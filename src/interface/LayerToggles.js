@@ -17,6 +17,10 @@ export class LayerToggles {
     }
   }
 
+  set(key, value) {
+    if (this.state[key] !== value) this.toggle(key);
+  }
+
   toggle(key) {
     this.state[key] = !this.state[key];
     this.buttons.get(key).setAttribute('aria-pressed', String(this.state[key]));
