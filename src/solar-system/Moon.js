@@ -1,6 +1,7 @@
 import { Group, Mesh, SphereGeometry, MeshStandardMaterial, MathUtils } from 'three';
 import { Orbit } from './Orbit.js';
 import { createSurfaceTexture } from './Planet.js';
+import { applyRealTexture } from './textures.js';
 
 export class Moon {
   constructor(data) {
@@ -15,6 +16,7 @@ export class Moon {
       new MeshStandardMaterial({ map: createSurfaceTexture({ key: data.key, type: 'rocky', palette: data.palette }), roughness: 0.95, metalness: 0 }),
     );
     this.pivot.add(this.orbit.line, this.mesh);
+    this.texturesReady = applyRealTexture(this.mesh.material, data.key);
     this.angle = data.start;
     this.angularSpeed = (Math.PI * 2) / data.seconds;
     this.place();

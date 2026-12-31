@@ -17,9 +17,59 @@ function toScene(xp, yp, omega, node, inclination, out) {
 }
 
 function solveKepler(meanAnomaly, e) {
-  let E = meanAnomaly + e * Math.sin(meanAnomaly);
-  for (let i = 0; i < 8; i++) E -= (E - e * Math.sin(E) - meanAnomaly) / (1 - e * Math.cos(E));
+  // Starting guess that also converges for comets (eccentricity close to 1).
+  let E = meanAnomaly + 0.85 * e * Math.sign(Math.sin(meanAnomaly) || 1);
+  for (let i = 0; i < 60; i++) {
+    const step = (E - e * Math.sin(E) - meanAnomaly) / (1 - e * Math.cos(E));
+    E -= step;
+    if (Math.abs(step) < 1e-11) break;
+  }
   return E;
+}
+
+const TAU = Math.PI * 2;
+function wrapAngle(angle) {
+  const wrapped = angle % TAU;
+  return wrapped > Math.PI ? wrapped - TAU : wrapped < -Math.PI ? wrapped + TAU : wrapped;
+}
+
+// Real distance (AU) to scene distance. These match the planets' compressed orbits so everything lines up.
+export const ANCHOR_AU = [0.387, 0.723, 1.0, 1.524, 5.203, 9.537, 19.19, 30.07, 50];
+export const ANCHOR_SCENE = [9, 14, 22, 30, 44, 58, 71, 83, 104];
+
+export function mapAU(au) {
+  if (au <= ANCHOR_AU[0]) return (au / ANCHOR_AU[0]) * ANCHOR_SCENE[0];
+  for (let i = 1; i < ANCHOR_AU.length; i++) {
+    if (au <= ANCHOR_AU[i]) {
+      const t = (au - ANCHOR_AU[i - 1]) / (ANCHOR_AU[i] - ANCHOR_AU[i - 1]);
+      return ANCHOR_SCENE[i - 1] + (ANCHOR_SCENE[i] - ANCHOR_SCENE[i - 1]) * t;
+    }
+  }
+  return ANCHOR_SCENE[ANCHOR_SCENE.length - 1] + (au - ANCHOR_AU[ANCHOR_AU.length - 1]) * 0.9;
+}
+
+/** Squeezes a heliocentric position (AU) radially into scene units, keeping its direction. */
+export function compress(out) {
+  const r = out.length();
+  if (r > 1e-9) out.multiplyScalar(mapAU(r) / r);
+  return out;
+}
+
+/** Orbit described by osculating elements (degrees in, radians stored). `epoch` is a Julian day. */
+export function osculating({ a, e, i, node, omega, M = 0, epoch }) {
+  return { a, e, inclination: i * DEG, node: node * DEG, omega: omega * DEG, meanAnomaly: M * DEG, epoch, period: 365.25 * Math.pow(a, 1.5) };
+}
+
+/** Position in AU, scene axes, for a body from `osculating()`. */
+export function keplerPosition(body, jd, out) {
+  const M = wrapAngle(body.meanAnomaly + (TAU / body.period) * (jd - body.epoch));
+  const E = solveKepler(M, body.e);
+  return toScene(body.a * (Math.cos(E) - body.e), body.a * Math.sqrt(1 - body.e * body.e) * Math.sin(E), body.omega, body.node, body.inclination, out);
+}
+
+/** A point on a `osculating()` orbit at eccentric anomaly E, evenly spread even for very long ellipses. */
+export function orbitPointE(body, E, out) {
+  return toScene(body.a * (Math.cos(E) - body.e), body.a * Math.sqrt(1 - body.e * body.e) * Math.sin(E), body.omega, body.node, body.inclination, out);
 }
 
 /** Heliocentric position in AU, in scene axes, written to `out`. */
@@ -32,8 +82,7 @@ export function heliocentricPosition(el, jd, out) {
   const perihelionLongitude = el[8] + el[9] * T;
   const node = (el[10] + el[11] * T) * DEG;
 
-  let M = ((meanLongitude - perihelionLongitude) % 360) * DEG;
-  if (M > Math.PI) M -= 2 * Math.PI; else if (M < -Math.PI) M += 2 * Math.PI;
+  const M = wrapAngle(((meanLongitude - perihelionLongitude) % 360) * DEG);
   const E = solveKepler(M, e);
   const xp = a * (Math.cos(E) - e);
   const yp = a * Math.sqrt(1 - e * e) * Math.sin(E);

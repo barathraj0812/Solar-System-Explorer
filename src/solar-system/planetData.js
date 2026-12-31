@@ -2,7 +2,7 @@
 // `type` picks the procedural texture style: 'rocky' (cratered) or 'gas' (smooth bands).
 export const PLANET_DATA = [
   { key: 'mercury', radius: 0.35, orbitRadius: 9,  tilt: 0.03, spin: 0.3,  type: 'rocky', palette: ['#8f8981', '#5f5a54', '#b8b1a6'] },
-  { key: 'venus',   radius: 0.85, orbitRadius: 14, tilt: 177,  spin: -0.1, type: 'gas',   palette: ['#e8c88a', '#d9b06a', '#f1dcae'] },
+  { key: 'venus',   radius: 0.85, orbitRadius: 14, tilt: 177,  spin: -0.1, type: 'gas',   palette: ['#e8c88a', '#d9b06a', '#f1dcae'], veil: { color: '#ead9a4', opacity: 0.6 } },
   { key: 'earth',   radius: 0.9,  orbitRadius: 22 },
   { key: 'mars',    radius: 0.5,  orbitRadius: 30, tilt: 25.2, spin: 0.55, type: 'rocky', palette: ['#c1553a', '#8e3a25', '#d98a62'], polarCaps: true },
   { key: 'jupiter', radius: 2.2,  orbitRadius: 44, tilt: 3.1,  spin: 1.2,  type: 'gas',   palette: ['#d8b48c', '#b5835a', '#efe0c8', '#9c6b4a'], spot: true },

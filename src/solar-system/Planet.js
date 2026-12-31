@@ -1,3 +1,4 @@
+import { applyRealTexture } from './textures.js';
 import { Group, Mesh, SphereGeometry, RingGeometry, MeshStandardMaterial, DoubleSide, MathUtils } from 'three';
 import { createCanvasTexture, mulberry32, drawWrapped } from '../utils/procedural.js';
 
@@ -68,6 +69,13 @@ export class Planet {
 
     this.body = new Mesh(new SphereGeometry(data.radius, 40, 28), new MeshStandardMaterial({ map: createSurfaceTexture(data), roughness: 0.9, metalness: 0 }));
     this.tilt.add(this.body);
+    this.texturesReady = applyRealTexture(this.body.material, data.key);
+
+    // Venus is wrapped in cloud, so the NASA radar map of its surface sits under a hazy veil.
+    if (data.veil) {
+      this.veil = new Mesh(new SphereGeometry(data.radius * 1.012, 40, 28), new MeshStandardMaterial({ color: data.veil.color, transparent: true, opacity: data.veil.opacity, roughness: 1, depthWrite: false }));
+      this.tilt.add(this.veil);
+    }
 
     if (data.rings) {
       const outer = data.radius * data.rings.outer;
@@ -83,5 +91,6 @@ export class Planet {
 
   update(delta) {
     this.body.rotation.y += delta * this.spin;
+    if (this.veil) this.veil.rotation.y += delta * this.spin * 6; // Venus's upper clouds circle the planet in about four days
   }
 }
