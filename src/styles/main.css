@@ -28,3 +28,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: non
 .noscript { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; margin: 0; background: var(--void); }
 @keyframes spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .loading__orbit { animation-duration: 8s; } }
+
+/* Keep the hint clear of the simulation bar on the left */
+@media (min-width: 761px) { .hud--hint { padding: 0 440px; } }
