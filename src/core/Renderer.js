@@ -19,10 +19,20 @@ export class Renderer {
     this.domElement.classList.add('viewport');
     this.domElement.addEventListener('webglcontextlost', (event) => event.preventDefault());
     container.appendChild(this.domElement);
+    this.maxPixelRatio = MAX_PIXEL_RATIO;
+    this.width = 1;
+    this.height = 1;
+  }
+
+  setMaxPixelRatio(value) {
+    this.maxPixelRatio = value;
+    this.resize(this.width, this.height);
   }
 
   resize(width, height) {
-    this.instance.setPixelRatio(Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO));
+    this.width = width;
+    this.height = height;
+    this.instance.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.maxPixelRatio));
     this.instance.setSize(width, height, false);
   }
 

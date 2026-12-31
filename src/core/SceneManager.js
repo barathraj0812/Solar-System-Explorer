@@ -33,6 +33,10 @@ export class SceneManager {
     this.cameraManager.resize(width, height);
   }
 
+  setMaxPixelRatio(value) {
+    this.renderer.setMaxPixelRatio(value);
+  }
+
   render(delta = 0) {
     this.cameraManager.update(delta);
     this.renderer.render(this.scene, this.cameraManager.camera);

@@ -2,7 +2,7 @@ import { PerspectiveCamera, MathUtils, Vector3 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 
 const BASE_FOV = 50;
-const HOME_POSITION = new Vector3(0, 88, 142);
+const HOME_POSITION = new Vector3(0, 95, 160);
 const ORIGIN = new Vector3();
 const DEFAULT_MIN_DISTANCE = 8;
 
@@ -15,7 +15,7 @@ export class CameraManager {
     this.controls = new OrbitControls(this.camera, domElement);
     Object.assign(this.controls, {
       enableDamping: true, dampingFactor: 0.06, enablePan: false,
-      minDistance: DEFAULT_MIN_DISTANCE, maxDistance: 260, rotateSpeed: 0.7, zoomSpeed: 0.8,
+      minDistance: DEFAULT_MIN_DISTANCE, maxDistance: 320, rotateSpeed: 0.7, zoomSpeed: 0.8,
     });
     this.controls.target.set(0, 0, 0);
     // The person taking control cancels any automatic camera motion.
@@ -43,7 +43,7 @@ export class CameraManager {
     if (!this.hasSized) {
       this.hasSized = true;
       // Portrait screens start further back so the outer orbits fit.
-      if (aspect < 1) { this.homePosition.multiplyScalar(1.45); this.camera.position.copy(this.homePosition); }
+      if (aspect < 1) { this.homePosition.multiplyScalar(1.5); this.camera.position.copy(this.homePosition); }
     }
     this.camera.aspect = aspect;
     this.camera.fov = aspect >= 1 ? BASE_FOV
@@ -64,11 +64,11 @@ export class CameraManager {
     camera.updateProjectionMatrix();
   }
 
-  focusOn(object, radius) {
+  focusOn(object, radius, distance = radius * 5 + 3) {
     this.following = object;
     this.settleTime = 1.6;
     this.returnTime = 0;
-    this.focusDistance = radius * 5 + 3;
+    this.focusDistance = distance;
     this.controls.minDistance = Math.max(radius * 1.8, 1.2);
   }
 
